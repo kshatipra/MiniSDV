@@ -1,7 +1,7 @@
 #pragma once
 // Thread-safe bounded ring buffer (multi-producer / multi-consumer).
 //
-// Design choices (worth explaining in an interview):
+// Design choices:
 //  * Fixed capacity, allocated once in the constructor -> no heap allocation
 //    while running, which keeps timing predictable.
 //  * When full, the OLDEST element is overwritten. For sensor data the newest

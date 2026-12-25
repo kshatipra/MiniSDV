@@ -1,0 +1,16 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        tsan: ["OFF", "ON"]
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y libgtest-dev
+      # ThreadSanitizer does not start when addresses are randomized too much
+      - run: sudo sysctl vm.mmap_rnd_bits=28
+      - run: cmake -S . -B build -DMINISDV_TSAN=${{ matrix.tsan }}
+      - run: cmake --build build -j2
+      - run: ./build/minisdv_tests
